@@ -7,5 +7,14 @@ resource "aws_rds_reserved_instance" "rds_reserved_instances" {
   reservation_id = each.value.reservation_id
   tags           = each.value.tags
   tags_all       = each.value.tags_all
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
